@@ -1,0 +1,508 @@
+<div class="key-person-container">
+  <!-- Breadcrumb Navigation -->
+  <div class="breadcrumb">
+    <a (click)="navigateHome()">Home</a> &gt;
+    <a (click)="navigateLoan()">Loan</a> &gt;
+    <span>Key Person Details</span>
+  </div>
+  <div class="header-section">
+    <h1 class="page-title">Go Ahead! Verify & fill the remaining details</h1>
+    <p class="subtitle">The details filled in this form directly affect your loan decisioning. Please ensure that they
+      are in-line with KYC documents</p>
+  </div>
+
+  <form [formGroup]="keyPersonForm" (ngSubmit)="onNext()">
+    <div class="accordion-controls">
+      <button mat-button type="button" (click)="expandAll()">Expand All</button>
+      <button mat-button type="button" (click)="collapseAll()">Collapse All</button>
+    </div>
+    <mat-accordion multi="true" class="custom-accordion" #accordion>
+
+      <!-- Business Details Section -->
+      <mat-expansion-panel [expanded]="true">
+        <mat-expansion-panel-header>
+          <mat-panel-title>Business Details</mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <div formGroupName="businessDetails" class="form-grid">
+          <div class="entity-display">
+            <span class="entity-label">Entity Name</span>
+            <span class="entity-value">V M SHAH & CO</span>
+          </div>
+
+          <mat-form-field appearance="outline"
+            [class.error-field]="isInvalid(keyPersonForm.get('businessDetails.industry'))">
+            <mat-label>Industry </mat-label>
+            <mat-select formControlName="industry">
+              <mat-option value="manufacturing">Manufacturing</mat-option>
+              <mat-option value="services">Services</mat-option>
+            </mat-select>
+
+            <mat-error *ngIf="keyPersonForm.get('businessDetails.industry')?.hasError('required')">
+              Industry is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Sub-Industry </mat-label>
+            <mat-select formControlName="subIndustry">
+              <mat-option value="textiles">Textiles</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Constitution </mat-label>
+            <input matInput formControlName="constitution">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Activity </mat-label>
+            <mat-select formControlName="activity">
+              <mat-option value="trading">Trading</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <div class="banking-row">
+            <label>Existing Banking Arrangements</label>
+            <mat-radio-group formControlName="existingBanking" color="primary">
+              <mat-radio-button [value]="true">Yes</mat-radio-button>
+              <mat-radio-button [value]="false">No</mat-radio-button>
+            </mat-radio-group>
+          </div>
+        </div>
+      </mat-expansion-panel>
+
+      <!-- Registered Business Address -->
+      <mat-expansion-panel [expanded]="true">
+        <mat-expansion-panel-header>
+          <mat-panel-title>Registered Business Address</mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <div formGroupName="registeredAddress">
+          <div class="form-address-grid">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Address Line-1 </mat-label>
+              <input matInput formControlName="line1">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="flex-2">
+              <mat-label>Address Line-2 </mat-label>
+              <input matInput formControlName="line2">
+            </mat-form-field>
+          </div>
+           <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Country </mat-label>
+            <mat-select formControlName="country">
+              <mat-option value="India">India</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>State </mat-label>
+            <mat-select formControlName="state">
+              <mat-option value="Gujarat">Gujarat</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>District </mat-label>
+            <input matInput formControlName="district">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>City </mat-label>
+            <mat-select formControlName="city">
+              <mat-option value="BHAVNAGAR.">BHAVNAGAR.</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Pincode </mat-label>
+            <input matInput formControlName="pincode">
+          </mat-form-field>
+
+             <mat-form-field appearance="outline">
+                <mat-label>Email ID </mat-label>
+                <input matInput formControlName="email">
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Phone No. </mat-label>
+                <input matInput formControlName="phone">
+              </mat-form-field>
+           </div>
+        </div>
+      </mat-expansion-panel>
+
+      <!-- Factory Address Details -->
+      <mat-expansion-panel [expanded]="true">
+        <mat-expansion-panel-header>
+          <mat-panel-title>Factory Address Details</mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <div class="toggle-row">
+          <label>Is Factory Address Same As Registered Address ?</label>
+          <mat-radio-group formControlName="isFactorySame" color="primary" (change)="onFactorySameChange($event.value)">
+            <mat-radio-button [value]="true">Yes</mat-radio-button>
+            <mat-radio-button [value]="false">No</mat-radio-button>
+          </mat-radio-group>
+        </div>
+
+        <div *ngIf="!keyPersonForm.get('isFactorySame')?.value" formArrayName="factoryAddresses">
+          <div *ngFor="let factory of factoryAddresses.controls; let i = index" [formGroupName]="i"
+            class="dynamic-section">
+            <div class="section-top">
+              <span class="section-count">{{ i + 1 }}<sup>st</sup> Factory Address Details</span>
+              <button mat-button color="warn" (click)="removeFactoryAddress(i)" *ngIf="factoryAddresses.length > 1">
+                <mat-icon>close</mat-icon> Remove
+              </button>
+            </div>
+
+            <div class="form-address-grid">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Address Line-1 </mat-label>
+                <input matInput formControlName="line1">
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="flex-2">
+                <mat-label>Address Line-2 </mat-label>
+                <input matInput formControlName="line2">
+              </mat-form-field>
+            </div>
+            <div class="form-grid">
+              <mat-form-field appearance="outline">
+                <mat-label>Pincode </mat-label>
+                <input matInput formControlName="pincode">
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Country </mat-label>
+                <mat-select formControlName="country">
+                  <mat-option value="India">India</mat-option>
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>State </mat-label>
+                <mat-select formControlName="state">
+                  <mat-option value="Gujarat">Gujarat</mat-option>
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>City </mat-label>
+                <mat-select formControlName="city">
+                  <mat-option value="BHAVNAGAR.">BHAVNAGAR.</mat-option>
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>District </mat-label>
+                <input matInput formControlName="district">
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Email ID </mat-label>
+                <input matInput formControlName="email">
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Phone No. </mat-label>
+                <input matInput formControlName="phone">
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="add-more-container">
+            <button mat-stroked-button color="primary" (click)="addFactoryAddress()">
+              + Add {{ factoryAddresses.length + 1 }}<sup>nd</sup> Factory Address
+            </button>
+          </div>
+        </div>
+      </mat-expansion-panel>
+
+      <!-- Administrative Address -->
+      <mat-expansion-panel [expanded]="true">
+        <mat-expansion-panel-header>
+          <mat-panel-title>Administrative Address Details</mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <div formGroupName="adminAddress">
+          <div class="toggle-row">
+            <label>Is Administrative Address Same As Registered Address ?</label>
+            <mat-radio-group formControlName="isSameAsRegistered" color="primary">
+              <mat-radio-button [value]="true">Yes</mat-radio-button>
+              <mat-radio-button [value]="false">No</mat-radio-button>
+            </mat-radio-group>
+          </div>
+
+           <div *ngIf="!keyPersonForm.get('adminAddress.isSameAsRegistered')?.value" formGroupName="address">
+            <div class="form-address-grid" >
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Address Line-1 </mat-label>
+              <input matInput formControlName="line1">
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="flex-2">
+              <mat-label>Address Line-2 </mat-label>
+              <input matInput formControlName="line2">
+            </mat-form-field>
+            </div>
+             <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Pincode </mat-label>
+              <input matInput formControlName="pincode">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Country </mat-label>
+              <mat-select formControlName="country">
+                <mat-option value="India">India</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>State </mat-label>
+              <mat-select formControlName="state">
+                <mat-option value="Gujarat">Gujarat</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>City </mat-label>
+              <mat-select formControlName="city">
+                <mat-option value="BHAVNAGAR.">BHAVNAGAR.</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>District </mat-label>
+              <input matInput formControlName="district">
+            </mat-form-field>
+             </div>
+          </div> 
+          </div>
+        </mat-expansion-panel>
+
+      <!-- Key Person / Partner Details -->
+      <!-- <mat-expansion-panel [expanded]="true">
+        <mat-expansion-panel-header>
+          <mat-panel-title>Key Person Related Details</mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <div formArrayName="partners">
+          <div *ngFor="let partner of partners.controls; let i = index" [formGroupName]="i" class="dynamic-section">
+            <div class="section-top">
+              <span class="section-count">{{ i + 1 }}<sup>st</sup> Partner Details</span>
+              <button mat-button color="warn" (click)="removePartner(i)" *ngIf="partners.length > 1">
+                <mat-icon>close</mat-icon> Remove
+              </button>
+            </div>
+            <p class="section-subtitle">Please enter details for for at least 2 or more promoters/directors with more
+              than 25% share</p>
+
+            <div class="form-grid">
+              <mat-form-field appearance="outline">
+                <mat-label>Relationship-type </mat-label>
+                <mat-select formControlName="relationshipType">
+                  <mat-option value="Partner">Partner</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>% Ownership </mat-label>
+                <input matInput type="number" formControlName="ownership">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>First Name </mat-label>
+                <input matInput formControlName="firstName">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Middle Name</mat-label>
+                <input matInput formControlName="middleName">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Last Name </mat-label>
+                <input matInput formControlName="lastName">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Father's Name </mat-label>
+                <input matInput formControlName="fatherName">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Gender </mat-label>
+                <mat-select formControlName="gender">
+                  <mat-option value="Male">Male</mat-option>
+                  <mat-option value="Female">Female</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Date of Birth </mat-label>
+                <input matInput [matDatepicker]="picker" formControlName="dob">
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Mobile No. </mat-label>
+                <input matInput formControlName="mobile">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>PAN </mat-label>
+                <input matInput formControlName="pan">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Education Status </mat-label>
+                <mat-select formControlName="education">
+                  <mat-option value="Graduate">Graduate</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Email ID </mat-label>
+                <input matInput formControlName="email">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>DIN</mat-label>
+                <input matInput formControlName="din">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Associated with company since </mat-label>
+                <input matInput [matDatepicker]="assocPicker" formControlName="associatedSince">
+                <mat-datepicker-toggle matIconSuffix [for]="assocPicker"></mat-datepicker-toggle>
+                <mat-datepicker #assocPicker></mat-datepicker>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Religion </mat-label>
+                <mat-select formControlName="religion">
+                  <mat-option value="Hindu">Hindu</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Experience in Years </mat-label>
+                <input matInput type="number" formControlName="experience">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Social Category</mat-label>
+                <mat-select formControlName="socialCategory">
+                  <mat-option value="General">General</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Pincode </mat-label>
+                <input matInput formControlName="pincode">
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Country </mat-label>
+                <mat-select formControlName="country">
+                  <mat-option value="India">India</mat-option>
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>State </mat-label>
+                <mat-select formControlName="state">
+                  <mat-option value="Gujarat">Gujarat</mat-option>
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>City </mat-label>
+                <mat-select formControlName="city">
+                  <mat-option value="BHAVNAGAR.">BHAVNAGAR.</mat-option>
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>District </mat-label>
+                <input matInput formControlName="district">
+              </mat-form-field>
+              <div class="toggle-row">
+                <label>Is a Guarantor</label>
+                <mat-radio-group formControlName="isGuarantor" color="primary">
+                  <mat-radio-button [value]="true">Yes</mat-radio-button>
+                  <mat-radio-button [value]="false">No</mat-radio-button>
+                </mat-radio-group>
+              </div>
+            </div>
+          </div>
+
+          <div class="nested-section">
+            <div class="toggle-row">
+              <label>Is the business address same as Registered Business address</label>
+              <mat-radio-group formControlName="isBusinessSameAsRegistered" color="primary">
+                <mat-radio-button [value]="true">Yes</mat-radio-button>
+                <mat-radio-button [value]="false">No</mat-radio-button>
+              </mat-radio-group>
+            </div>
+            <div *ngIf="!partner.get('isBusinessSameAsRegistered')?.value" formGroupName="businessAddress"
+              class="form-grid">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Address Line-1 </mat-label>
+                <input matInput formControlName="line1">
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="flex-2">
+                <mat-label>Address Line-2 </mat-label>
+                <input matInput formControlName="line2">
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Pincode </mat-label>
+                <input matInput formControlName="pincode">
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Country </mat-label>
+                <mat-select formControlName="country">
+                  <mat-option value="India">India</mat-option>
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>State </mat-label>
+                <mat-select formControlName="state">
+                  <mat-option value="Gujarat">Gujarat</mat-option>
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>City </mat-label>
+                <mat-select formControlName="city">
+                  <mat-option value="BHAVNAGAR.">BHAVNAGAR.</mat-option>
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>District </mat-label>
+                <input matInput formControlName="district">
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+        <div class="add-more-container">
+          <button mat-stroked-button color="primary" (click)="addPartner()">
+            + Add {{ partners.length + 1 }}<sup>nd</sup> Partner
+          </button>
+        </div>
+
+      </mat-expansion-panel> -->
+
+      <!-- Guarantor's Details -->
+      <mat-expansion-panel [expanded]="true">
+        <mat-expansion-panel-header>
+          <mat-panel-title>Guarantor's Details</mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <div formGroupName="guarantorDetails" class="toggle-row">
+          <label>Do You Offer Guarantee</label>
+          <mat-radio-group formControlName="offerGuarantee" color="primary">
+            <mat-radio-button [value]="true">Yes</mat-radio-button>
+            <mat-radio-button [value]="false">No</mat-radio-button>
+          </mat-radio-group>
+        </div>
+      </mat-expansion-panel>
+
+    </mat-accordion>
+
+    <div class="action-footer">
+      <button mat-stroked-button class="back-btn" (click)="onBack()">Back</button>
+      <button mat-flat-button color="primary" class="next-btn" type="submit">
+        Proceed to Next Section
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,39 @@
+<div class="card" [formGroup]="group">
+
+  <mat-form-field appearance="outline">
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" />
+    <mat-error *ngIf="group.get('name')?.hasError('required')">
+      Name is required
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Type</mat-label>
+    <mat-select formControlName="type">
+      <mat-option value="concern">Associate Concern</mat-option>
+      <mat-option value="guarantor">Corporate Guarantor</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>PAN</mat-label>
+    <input matInput formControlName="pan" maxlength="10" />
+    <mat-error *ngIf="group.get('pan')?.hasError('invalidPan')">
+      Invalid PAN (ABCDE1234F)
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>GSTIN</mat-label>
+    <input matInput formControlName="gstin" maxlength="15" />
+    <mat-error *ngIf="group.get('gstin')?.hasError('invalidGstin')">
+      Invalid GSTIN
+    </mat-error>
+  </mat-form-field>
+
+  <button mat-icon-button color="warn" (click)="remove.emit()">
+    ❌
+  </button>
+
+</div>

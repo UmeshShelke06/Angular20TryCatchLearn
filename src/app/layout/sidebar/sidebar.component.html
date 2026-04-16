@@ -1,0 +1,29 @@
+<div class="sidebar-wrapper" [class.is-collapsed]="isCollapsed">
+  <mat-nav-list>
+    <div class="nav-header" *ngIf="!isCollapsed">
+      <h3 mat-subheader>Main Menu</h3>
+    </div>
+
+  <div class="sidebar-content">
+    <mat-nav-list class="nav-list">      
+      <a mat-list-item 
+         *ngFor="let link of navLinks" 
+         [routerLink]="link.path" 
+         routerLinkActive="active-item"
+         class="nav-item"
+         [matTooltip]="isCollapsed ? link.label : ''"
+         matTooltipPosition="right">
+        <mat-icon matListItemIcon class="nav-icon">{{ link.icon }}</mat-icon>
+        <span matListItemTitle *ngIf="!isCollapsed" class="nav-text">{{ link.label }}</span>
+      </a>
+
+      <div class="nav-section-title" *ngIf="!isCollapsed">SYSTEM</div>
+      
+      <a mat-list-item (click)="onLogout()" class="nav-item logout-item" 
+         [matTooltip]="isCollapsed ? 'Sign Out' : ''" 
+         matTooltipPosition="right">
+        <mat-icon matListItemIcon class="nav-icon">power_settings_new</mat-icon>
+        <span matListItemTitle *ngIf="!isCollapsed" class="nav-text">Sign Out</span>
+      </a>
+    </mat-nav-list>
+  </div>

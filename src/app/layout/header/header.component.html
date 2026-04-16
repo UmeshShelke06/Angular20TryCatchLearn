@@ -1,0 +1,117 @@
+<mat-toolbar class="header-toolbar">
+
+  <div class="header-left">
+    <!-- Sidebar Toggle -->
+    <button mat-icon-button (click)="toggleSidebar.emit()" class="menu-btn" matTooltip="Toggle Sidebar">
+      <mat-icon>menu_open</mat-icon>
+    </button>
+
+    <!-- Logo & Brand -->
+    <div class="brand-container">
+      <div class="logo-box">
+        <mat-icon>account_balance</mat-icon>
+      </div>
+      <div class="brand-text">
+        <span class="app-title">BRE Pratham 2.0</span>
+        <span class="app-subtitle">SBI Loan Origination System</span>
+      </div>
+    </div>
+  </div>
+
+  <span class="spacer"></span>
+
+  <!-- Desktop Actions -->
+  <div class="header-right">
+
+    <!-- Theme Selector -->
+    <button mat-icon-button (click)="openThemeDialog()" class="action-btn theme-btn" matTooltip="Personalize Theme">
+      <mat-icon>palette</mat-icon>
+    </button>
+
+    <!-- <mat-menu #themeMenu="matMenu" class="modern-menu theme-menu-panel">
+      <app-theme-selector></app-theme-selector>
+    </mat-menu> -->
+
+    <!-- Language Selector -->
+    <div class="lang-container">
+      <mat-form-field appearance="outline" class="lang-dropdown compact-field">
+        <mat-select [value]="languageService.getCurrentLang()"
+          (selectionChange)="languageService.changeLanguage($event.value)">
+          <mat-select-trigger>
+            <span class="lang-flag">{{ languageService.getCurrentLang() === 'en' ? '🇬🇧' :
+              (languageService.getCurrentLang() === 'hi' ? '🇮🇳' : '🇮🇳') }}</span>
+            <span class="lang-label-text">{{ languageService.getCurrentLang().toUpperCase() }}</span>
+          </mat-select-trigger>
+          <mat-option value="en">🇬🇧 English</mat-option>
+          <mat-option value="hi">🇮🇳 हिंदी</mat-option>
+          <mat-option value="mr">🇮🇳 मराठी</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <!-- Notifications -->
+    <!-- <button mat-icon-button [matMenuTriggerFor]="notifMenu" class="action-btn notif-btn" matTooltip="Notifications">
+      <mat-icon [matBadge]="notifications.length" matBadgeColor="warn" matBadgeSize="small">notifications_none</mat-icon>
+      
+    </button> -->
+    <button mat-icon-button aria-label="3 notifications">
+      <mat-icon matBadge="3" matBadgeColor="warn" matBadgeSize="small" aria-hidden="false">
+        notifications
+      </mat-icon>
+    </button>
+
+    <mat-menu #notifMenu="matMenu" class="modern-menu notification-menu">
+      <div class="menu-header">
+        <span>Notifications</span>
+        <button mat-button color="primary" class="clear-all">Mark as read</button>
+      </div>
+      <mat-divider></mat-divider>
+      <div class="notif-list">
+        <button mat-menu-item *ngFor="let notif of notifications" class="notif-item">
+          <div class="notif-icon-box" [ngClass]="notif.type">
+            <mat-icon>{{notif.icon}}</mat-icon>
+          </div>
+          <div class="notif-content">
+            <div class="notif-title">{{notif.title}}</div>
+            <div class="notif-time">{{notif.time}}</div>
+          </div>
+        </button>
+      </div>
+      <mat-divider></mat-divider>
+      <button mat-menu-item class="view-all">View all notifications</button>
+    </mat-menu>
+
+    <!-- User Profile -->
+    <div class="user-profile-container" [matMenuTriggerFor]="userMenu">
+      <div class="user-info text-right">
+        <span class="user-name">{{currentUser.name}}</span>
+        <span class="user-role">{{currentUser.role}}</span>
+      </div>
+      <div class="user-avatar">
+        <img *ngIf="false" [src]="currentUser.avatar" alt="User">
+        <div class="avatar-placeholder">
+          <span>G</span>
+        </div>
+      </div>
+    </div>
+
+    <mat-menu #userMenu="matMenu" class="modern-menu user-menu-panel">
+      <div class="user-menu-header">
+        <div class="header-avatar">G</div>
+        <div class="header-info">
+          <div class="h-name">{{currentUser.name}}</div>
+          <div class="h-role">{{currentUser.role}}</div>
+        </div>
+      </div>
+      <mat-divider></mat-divider>
+     
+      <mat-divider></mat-divider>
+      <button mat-menu-item class="logout-btn">
+        <mat-icon color="warn">logout</mat-icon>
+        <span class="text-warn">Sign Out</span>
+      </button>
+    </mat-menu>
+
+  </div>
+
+</mat-toolbar>

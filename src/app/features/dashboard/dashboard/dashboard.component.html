@@ -1,0 +1,24 @@
+<div class="dashboard-container">
+  
+  <div class="alert-banner">
+    <mat-icon>info</mat-icon>
+    <span>To complete sign up process, request to verify your E-mail account 'solartest@opl.com'</span>
+    <button mat-button class="link-btn">Change E-mail</button>
+    <button mat-raised-button color="accent" class="verify-btn">Verify Now</button>
+  </div>
+
+  <div class="dashboard-header">
+    <h1 class="page-title">Provide your data</h1>
+  </div>
+
+  <div class="card-grid">
+    <app-dashboard-card 
+      *ngFor="let card of dashboardCards"
+      [icon]="card.icon"
+      [title]="card.title"
+      [isComplete]="card.isComplete"
+      (completeDetails)="onCardClick(card.id)">
+    </app-dashboard-card>
+  </div>
+
+</div>

@@ -1,0 +1,54 @@
+<!-- associate-concern.component.html -->
+<form [formGroup]="form">
+  <mat-card class="main-card">
+  <!-- Breadcrumb Navigation -->
+  <div class="breadcrumb">
+    <a (click)="navigateHome()">Home</a> &gt;
+    <a (click)="navigateLoan()">Loan</a> &gt;
+    <span>Key Person Details</span>
+  </div>
+    <h2>Associate Concern Details</h2>
+
+    <!-- Question -->
+    <div class="question-row">
+      <span>Do You Have Any Associate Concern / Corporate Guarantee?</span>
+
+      <mat-radio-group formControlName="hasAssociate" class="radio-group">
+        <mat-radio-button [value]="true">Yes</mat-radio-button>
+        <mat-radio-button [value]="false">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+    <!-- Info -->
+    <div class="info-row">
+      <span>Know more about associate concern.</span>
+      <button mat-stroked-button>Read More</button>
+    </div>
+
+    <div class="info-row">
+      <span>Know more about corporate guarantee.</span>
+      <button mat-stroked-button>Read More</button>
+    </div>
+
+    <!-- Add Card -->
+    <div *ngIf="form.value.hasAssociate" class="add-box" (click)="addAssociate()">
+      <div class="icon">👤</div>
+      <p>+ Add Associate Concern / Corporate Guarantor</p>
+    </div>
+
+    <!-- List -->
+    <div formArrayName="associates">
+      <app-associate-item *ngFor="let item of associates.controls; let i = index" [group]="item"
+        (remove)="removeAssociate(i)" />
+    </div>
+
+    <!-- Buttons -->
+    <div class="actions">
+      <button mat-button>Cancel</button>
+      <button mat-raised-button color="primary" (click)="submit()">
+        Proceed →
+      </button>
+    </div>
+
+  </mat-card>
+</form>

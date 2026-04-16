@@ -1,0 +1,85 @@
+.dashboard-card {
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px dashed #c5cae9; /* SBI Style Dashed Border */
+  border-radius: 12px;
+  background-color: white;
+  box-shadow: none !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 24px;
+  cursor: default;
+
+  &:hover {
+    border-color: #1a237e;
+    background-color: #f5f6ff;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(26, 35, 126, 0.1) !important;
+  }
+
+  &.complete {
+    border-style: solid;
+    border-color: #4caf50;
+    
+    .card-icon-box {
+      background-color: #e8f5e9;
+      color: #4caf50;
+    }
+  }
+}
+
+.card-icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #e8eaf6;
+  color: #1a237e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+
+  mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 24px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.complete-btn {
+  border-radius: 20px !important;
+  border: 1px solid #e0e0e0 !important;
+  color: #666 !important;
+  font-weight: 500 !important;
+  padding: 0 20px !important;
+  height: 36px !important;
+  transition: all 0.2s ease !important;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    margin-left: 8px;
+  }
+
+  &:hover {
+    border-color: #1a237e !important;
+    color: #1a237e !important;
+    background-color: white !important;
+  }
+}

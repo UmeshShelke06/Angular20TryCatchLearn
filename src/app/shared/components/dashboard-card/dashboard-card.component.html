@@ -1,0 +1,13 @@
+<mat-card class="dashboard-card" [class.complete]="isComplete">
+  <mat-card-content>
+    <div class="card-icon-box">
+      <mat-icon>{{ icon }}</mat-icon>
+    </div>
+    <div class="card-title">{{ title }}</div>
+    
+    <button mat-stroked-button color="primary" class="complete-btn" (click)="onCompleteDetails()">
+      Complete Details
+      <mat-icon>arrow_forward</mat-icon>
+    </button>
+  </mat-card-content>
+</mat-card>

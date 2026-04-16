@@ -1,0 +1,44 @@
+<div class="dropdown-container">
+
+  <div class="dropdown-input" (click)="toggle()">
+    <span *ngIf="!value" class="placeholder">{{ placeholder }}</span>
+    <span *ngIf="value" class="selected-value">
+      {{ getSelectedLabels() }}
+    </span>
+    <span class="arrow">▼</span>
+  </div>
+
+  <div class="dropdown-panel" *ngIf="open">
+
+    <!-- SEARCH -->
+    <input
+      type="text"
+      [formControl]="searchCtrl"
+      placeholder="Search..."
+      class="search-input"
+    />
+
+    <!-- OPTIONS -->
+    <div class="options-list">
+
+      <div
+        class="option"
+        *ngFor="let option of filtered; trackBy: trackByValue"
+        (click)="select(option)"
+        [class.selected]="isSelected(option.value)"
+      >
+        {{ option.label }}
+
+        <span *ngIf="multiple && isSelected(option.value)">✔</span>
+      </div>
+
+    </div>
+
+    <!-- CLEAR -->
+    <button class="clear-btn" *ngIf="value" (click)="clear()">
+      Clear
+    </button>
+
+  </div>
+
+</div>

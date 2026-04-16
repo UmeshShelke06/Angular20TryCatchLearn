@@ -1,0 +1,374 @@
+.key-person-container {
+  height: calc(100vh - 80px);
+    display: flex;
+  flex-direction: column;
+  overflow: auto;
+  padding: 40px;
+  margin: 0 auto;
+
+  .header-section {
+    text-align: center;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #1a237e;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #666;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+  }
+
+  .accordion-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 16px;
+
+    button {
+      font-size: 12px;
+      padding: 4px 12px;
+    }
+  }
+
+  /* ================= GRID FIX ================= */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* 🔥 FIX */
+    gap: 12px;
+  }
+
+    .form-address-grid {
+    /* display: grid; */
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    /* 🔥 FIX */
+    gap: 12px;
+  }
+
+  .section-title {
+    grid-column: 1 / -1;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a237e;
+    margin-bottom: 6px;
+  }
+
+  /* Ensure all inputs align perfectly */
+  .form-grid mat-form-field {
+    width: 100%;
+    min-width: 0;
+    /* 🔥 prevents overflow */
+  }
+
+    /* Ensure all inputs align perfectly */
+  .form-address-grid mat-form-field {
+    width: 100%;
+    min-width: 0;
+    /* 🔥 prevents overflow */
+  }
+
+  .flex-2 {
+    grid-column: span 2;
+  }
+
+  /* ================= ENTITY ================= */
+  .entity-display {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    background-color: #f5f7fa;
+    padding: 12px 20px;
+    border-radius: 8px;
+
+    .entity-label {
+      font-size: 12px;
+      color: #777;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .entity-value {
+      font-size: 14px;
+      color: #1a237e;
+      font-weight: 700;
+    }
+  }
+
+  /* ================= RADIO ROW ================= */
+  .banking-row {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    /* 🔥 FIX */
+    align-items: center;
+    gap: 16px;
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    mat-radio-group {
+      display: flex;
+      gap: 20px;
+    }
+  }
+
+  /* ================= TOGGLE ================= */
+  .toggle-row {
+    display: flex;
+    flex-wrap: wrap;
+    /* 🔥 FIX */
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff9f0;
+    padding: 16px 24px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    border: 1px solid #ffe0b2;
+    gap: 12px;
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e65100;
+    }
+
+    mat-radio-group {
+      display: flex;
+      gap: 20px;
+    }
+  }
+
+  .mat-expansion-panel {
+    background: #ffffff;
+    border-radius: 12px;
+  }
+
+  /* ================= ACCORDION ================= */
+  .custom-accordion {
+    box-shadow: none !important;
+
+    ::ng-deep .mat-expansion-panel {
+      border-radius: 12px !important;
+      margin-bottom: 24px !important;
+      border: 1px solid #e0e0e0 !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+      overflow: hidden;
+
+      .mat-expansion-panel-header {
+        height: 64px !important;
+        background-color: #f8f9fb;
+        padding: 0 24px;
+
+        .mat-panel-title {
+          color: #1a237e;
+          font-weight: 700;
+          font-size: 16px;
+        }
+      }
+
+      .mat-expansion-panel-body {
+        padding: 28px 24px !important;
+        background: #fafbff;
+
+      }
+    }
+  }
+
+  /* ================= DYNAMIC ================= */
+  .dynamic-section {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 32px;
+    background-color: #fff;
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #f0f0f0;
+      padding-bottom: 12px;
+
+      .section-count {
+        font-size: 15px;
+        font-weight: 700;
+        color: #333;
+      }
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 24px;
+    }
+
+    .nested-section {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1.5px dashed #e0e0e0;
+
+      .nested-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #1a237e;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  /* ================= ADD BUTTON ================= */
+  .add-more-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -8px;
+    margin-bottom: 24px;
+
+    button {
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+  }
+
+  /* ================= FOOTER ================= */
+  .action-footer {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 40px;
+    padding-bottom: 60px;
+
+    button {
+      height: 52px;
+      padding: 0 48px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .back-btn {
+      color: #666;
+      border-color: #e0e0e0;
+    }
+
+    .next-btn {
+      background-color: #1a237e;
+      color: white;
+
+      mat-icon {
+        margin-left: 12px;
+      }
+    }
+  }
+}
+
+/* 🔥 Red border for invalid fields */
+::ng-deep .mat-mdc-form-field.error-field .mdc-notched-outline {
+  border-color: #d32f2f !important;
+}
+
+::ng-deep .mat-expansion-panel-header {
+  border-bottom: 1px solid #eee;
+}
+
+::ng-deep .mat-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+::ng-deep .mat-panel-title::before {
+  content: "📋";
+  font-size: 16px;
+}
+
+/* Label color */
+::ng-deep .mat-mdc-form-field.error-field .mdc-floating-label {
+  color: #d32f2f !important;
+}
+
+::ng-deep .mat-mdc-form-field-required-marker {
+  color: #d32f2f;
+}
+
+::ng-deep .mat-mdc-form-field-error {
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+/* Input text color (optional) */
+::ng-deep .mat-mdc-form-field.error-field input {
+  color: #d32f2f;
+}
+
+/* Error message */
+::ng-deep .mat-mdc-form-field .mat-mdc-form-field-error {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+::ng-deep .mat-mdc-text-field-wrapper {
+  height: 52px;
+}
+
+::ng-deep .mat-mdc-floating-label {
+  font-weight: 500;
+}
+
+::ng-deep .mat-mdc-form-field {
+  transition: all 0.2s ease;
+  margin-bottom: 4px !important;
+
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .full-width,
+  .flex-2 {
+    grid-column: span 1 !important;
+  }
+
+  .toggle-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .toggle-row,
+  .banking-row {
+    background: #f8f9fb;
+    border-radius: 8px;
+    padding: 14px 18px;
+  }
+
+  /* label style */
+  .toggle-row label,
+  .banking-row label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+  }
+}

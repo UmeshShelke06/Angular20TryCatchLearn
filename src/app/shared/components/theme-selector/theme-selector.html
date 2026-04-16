@@ -1,0 +1,30 @@
+<div class="theme-container">
+  <div class="theme-header">
+    <h3>Choose Application Theme</h3>
+    <p>Select a color palette that suits your preference</p>
+  </div>
+
+  <div class="theme-grid">
+    <div *ngFor="let theme of themes" 
+         class="theme-card" 
+         [class.active]="themeService.currentThemeValue() === theme.value"
+         [style.border-color]="themeService.currentThemeValue() === theme.value ? theme.color : ''"
+         [style.background-color]="themeService.currentThemeValue() === theme.value ? theme.color + '10' : ''"
+         (click)="changeTheme(theme.value)">
+      
+      <div class="color-preview" [style.background]="'linear-gradient(135deg, ' + theme.color + ' 0%, ' + theme.secondary + ' 100%)'">
+        <div class="check-container" *ngIf="themeService.currentThemeValue() === theme.value">
+          <mat-icon>check</mat-icon>
+        </div>
+      </div>
+      
+      <div class="theme-info">
+        <span class="theme-name">{{ theme.name }}</span>
+        <div class="color-dots">
+          <span class="dot" [style.background]="theme.color"></span>
+          <span class="dot" [style.background]="theme.secondary"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

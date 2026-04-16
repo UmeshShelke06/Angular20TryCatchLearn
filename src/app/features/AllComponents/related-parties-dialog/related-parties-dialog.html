@@ -1,0 +1,81 @@
+<div class="dialog-container">
+
+    <!-- HEADER -->
+    <div class="dialog-header">
+        <h2>Select The Related Parties</h2>
+    </div>
+
+    <p class="dialog-subtitle">
+        Related Party Would Comprise Of Any Associate Concern Or Subsidiary...
+    </p>
+
+    <!-- TABLE -->
+    <div class="table-container">
+        
+
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z1">
+            <!-- SELECT COLUMN -->
+            <ng-container matColumnDef="select">
+                <th mat-header-cell *matHeaderCellDef>
+
+                    <mat-checkbox [checked]="isAllSelected()" [indeterminate]="isSomeSelected()"
+                        (change)="toggleAll($event.checked)">
+                    </mat-checkbox>
+
+                </th>
+
+                <td mat-cell *matCellDef="let row">
+
+                    <mat-checkbox [(ngModel)]="row.selected" (click)="$event.stopPropagation()"
+                        (change)="onSelectionChange()">
+                    </mat-checkbox>
+
+                </td>
+            </ng-container>
+
+            <!-- SR -->
+            <ng-container matColumnDef="sr">
+                <th mat-header-cell *matHeaderCellDef>Sr. No.</th>
+                <td mat-cell *matCellDef="let row">{{row.sr}}</td>
+            </ng-container>
+
+            <!-- NAME -->
+            <ng-container matColumnDef="name">
+                <th mat-header-cell *matHeaderCellDef>Name</th>
+                <td mat-cell *matCellDef="let row">{{row.name}}</td>
+            </ng-container>
+
+            <!-- TYPE -->
+            <ng-container matColumnDef="type">
+                <th mat-header-cell *matHeaderCellDef>Transaction Type</th>
+                <td mat-cell *matCellDef="let row">{{row.type}}</td>
+            </ng-container>
+
+            <!-- ROW -->
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;" [class.selected-row]="row.selected"
+                (click)="toggleRow(row)">
+            </tr>
+
+        </table>
+        <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons>
+        </mat-paginator>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="dialog-footer">
+
+        <mat-checkbox [(ngModel)]="noneSelected">
+            None of the above parties are related
+        </mat-checkbox>
+
+        <button mat-raised-button color="primary" [disabled]="!isSomeSelected() && !isAllSelected()"
+            (click)="proceed()">
+            Proceed →
+        </button>
+
+    </div>
+
+</div>

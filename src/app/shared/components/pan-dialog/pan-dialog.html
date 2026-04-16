@@ -1,0 +1,40 @@
+<div class="pan-container">
+
+  <!-- Header -->
+  <div class="pan-header">
+    Enter Your Business PAN
+    <span class="close-btn" (click)="dialogRef.close()">✖</span>
+  </div>
+
+  <p class="subtitle">
+    We will use your PAN to verify Entity details.
+  </p>
+
+<form [formGroup]="form">
+
+  <mat-form-field appearance="outline" class="full-width">
+
+    <mat-label>PAN</mat-label>
+
+    <input matInput formControlName="pan" maxlength="10" placeholder="ABCDE1234F"(input)="toUpperCase($event)">
+  </mat-form-field>
+
+  @let pan = panControl;
+
+  @if (pan.touched && pan.invalid) {
+    <div class="error">
+      {{ validation.getErrorMessage(pan, 'PAN') }}
+    </div>
+  }
+
+  <button mat-raised-button color="primary" [disabled]="form.invalid" (click)="submit()">
+    @if (pan.pending) {
+      Checking...
+    } @else {
+      Proceed → 
+    }
+    
+  </button>
+
+</form>
+</div>

@@ -1,0 +1,64 @@
+<div class="upload-card">
+
+  <!-- Label -->
+  <div class="upload-header">
+    <label class="upload-label">
+      {{ label }}
+      @if (required) {
+        <span class="required">*</span>
+      }
+    </label>
+  </div>
+
+  <!-- Upload Area -->
+  <div class="upload-box"
+       (click)="fileInput.click()"
+       (dragover)="onDragOver($event)"
+       (drop)="onDrop($event)"
+       [class.has-file]="file"
+       [class.error-border]="error">
+
+    <input type="file"
+           #fileInput
+           hidden
+           (change)="onFileSelect($event)" />
+
+    <!-- Empty -->
+    @if (!file) {
+      <div class="upload-content">
+        <div class="icon">📤</div>
+        <p class="upload-text">
+          Drag & drop or <span class="browse">browse</span>
+        </p>
+        <span class="hint">PDF, JPG, PNG (Max 5MB)</span>
+      </div>
+    }
+
+    <!-- File -->
+    @if (file) {
+      <div class="file-preview">
+
+        <div class="file-info">
+          <span class="file-name">{{ file.name }}</span>
+          <span class="file-size">
+            {{ file.size / 1024 | number:'1.0-0' }} KB
+          </span>
+        </div>
+
+        <button type="button" class="remove-btn" (click)="removeFile($event)">
+          ✕
+        </button>
+
+      </div>
+    }
+
+  </div>
+
+  <!-- Error -->
+  @if (error) {
+    <div class="error">
+      {{ error }}
+    </div>
+  }
+
+</div>

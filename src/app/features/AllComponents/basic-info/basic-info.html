@@ -1,0 +1,264 @@
+<div class="container">
+  <div class="header-section">
+    <h1 class="title">Kindly confirm the following details</h1>
+    <div class="accordion-controls">
+      <button type="button" mat-button color="primary" (click)="accordion.openAll()">
+        <mat-icon>expand_more</mat-icon> Expand All
+      </button>
+      <button type="button" mat-button color="primary" (click)="accordion.closeAll()">
+        <mat-icon>expand_less</mat-icon> Collapse All
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="basicInfoForm" (ngSubmit)="submit()">
+    
+    <div class="scroll-area">
+      <mat-accordion #accordion="matAccordion" multi="true" class="custom-accordion">
+        
+        <!-- Panel 1: Confirmation & Journey -->
+        <mat-expansion-panel [expanded]="true">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>fact_check</mat-icon> Confirmation & Journey
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div class="panel-content">
+            <!-- Confirmation Details -->
+            <div formGroupName="confirmDetails" class="section-container">
+              <div class="confirm-row">
+                <span>I am regular in my loan payment and have not defaulted in the past</span>
+                <mat-radio-group formControlName="isRegular">
+                  <mat-radio-button value="yes">Yes</mat-radio-button>
+                  <mat-radio-button value="no">No</mat-radio-button>
+                </mat-radio-group>
+              </div>
+              <div class="confirm-row">
+                <span>I am a registered MSME and I agree with the above selected points</span>
+                <mat-radio-group formControlName="isMSME">
+                  <mat-radio-button value="yes">Yes</mat-radio-button>
+                  <mat-radio-button value="no">No</mat-radio-button>
+                </mat-radio-group>
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Journey Type -->
+            <div class="section-container">
+              <div class="section-title">Journey Type</div>
+              <mat-radio-group formControlName="journeyType" class="journey-group">
+                <mat-radio-button value="new">New</mat-radio-button>
+                <mat-radio-button value="renewal">Renewal</mat-radio-button>
+              </mat-radio-group>
+            </div>
+          </div>
+        </mat-expansion-panel>
+
+        <!-- Panel 2: Branch & Product Selection -->
+        <mat-expansion-panel [expanded]="true">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>location_on</mat-icon> Branch & Product Selection
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div class="panel-content">
+            <!-- Branch Selection -->
+            <div class="section-container">
+              <div class="section-title">Branch Selection</div>
+              <div class="grid-3" formGroupName="branchSelection">
+                <mat-form-field appearance="outline">
+                  <mat-label>Select State </mat-label>
+                  <mat-select formControlName="state">
+                    <mat-option *ngFor="let s of states" [value]="s">{{s}}</mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Select City</mat-label>
+                  <mat-select formControlName="city">
+                    <mat-option *ngFor="let c of cities" [value]="c">{{c}}</mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Select Address</mat-label>
+                  <mat-select formControlName="address">
+                    <mat-option *ngFor="let a of addresses" [value]="a">{{a}}</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Product Types -->
+            <div class="section-container">
+              <div class="section-title">Choose Product Type For Your Loan</div>
+              <div class="product-types-row" formGroupName="productTypes">
+                <mat-checkbox formControlName="ccOD">CC/OD</mat-checkbox>
+                <mat-checkbox formControlName="termLoan">Term Loan</mat-checkbox>
+                <mat-checkbox formControlName="lcBG">LC/BG</mat-checkbox>
+                <mat-checkbox formControlName="anyOther">Any other</mat-checkbox>
+                
+                <mat-form-field appearance="outline" *ngIf="basicInfoForm.get('productTypes.anyOther')?.value">
+                  <mat-label>Please Specify</mat-label>
+                  <input matInput formControlName="anyOtherSpecify">
+                </mat-form-field>
+              </div>
+            </div>
+          </div>
+        </mat-expansion-panel>
+
+        <!-- Panel 3: Loan Amounts & Business Details -->
+        <mat-expansion-panel [expanded]="true">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>payments</mat-icon> Loan Amounts & Business Details
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div class="panel-content">
+            <!-- Loan Amounts -->
+            <div class="section-container">
+              <div class="section-title">Enter Required Loan Amount</div>
+              <div class="grid-4" formGroupName="loanAmounts">
+                <mat-form-field appearance="outline">
+                  <mat-label>CC/OD</mat-label>
+                  <input matInput type="number" formControlName="ccODAmount" [readonly]="!basicInfoForm.get('productTypes.ccOD')?.value">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Term Loan</mat-label>
+                  <input matInput type="number" formControlName="termLoanAmount" [readonly]="!basicInfoForm.get('productTypes.termLoan')?.value">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>LC/BG</mat-label>
+                  <input matInput type="number" formControlName="lcBGAmount" [readonly]="!basicInfoForm.get('productTypes.lcBG')?.value">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Any other</mat-label>
+                  <input matInput type="number" formControlName="anyOtherAmount" [readonly]="!basicInfoForm.get('productTypes.anyOther')?.value">
+                </mat-form-field>
+              </div>
+
+              <div class="total-amount-bar">
+                <div class="label">Total Required Loan Amount</div>
+                <div class="value">{{ totalLoanAmount | number:'1.0-0' }}</div>
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Business Details -->
+            <div class="section-container" formGroupName="businessDetails">
+              <div class="section-title">Business Details</div>
+              <div class="grid-2">
+                <mat-form-field appearance="outline">
+                  <mat-label>Name</mat-label>
+                  <input matInput formControlName="name">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Date of Incorporation</mat-label>
+                  <input matInput [matDatepicker]="picker" formControlName="incorporationDate">
+                  <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                  <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+              </div>
+            </div>
+          </div>
+        </mat-expansion-panel>
+
+        <!-- Panel 4: Term Loan Details (Dynamic Table) -->
+        <mat-expansion-panel *ngIf="basicInfoForm.get('productTypes.termLoan')?.value" [expanded]="true">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>list_alt</mat-icon> Term Loan Details
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div class="panel-content">
+            <div class="table-container" formArrayName="termLoanDetails">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Type of Asset</th>
+                    <th>Vendor Name</th>
+                    <th>Purpose of Loan</th>
+                    <th>Cost of Shop/Building/Project</th>
+                    <th>Promoter Contribution</th>
+                    <th class="action-header">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of termLoanDetails.controls; let i = index" [formGroupName]="i">
+                    <td>{{ i + 1 }}</td>
+                    <td>
+                      <mat-form-field appearance="outline">
+                        <input matInput formControlName="assetType" placeholder="Type of Asset">
+                      </mat-form-field>
+                    </td>
+                    <td>
+                      <mat-form-field appearance="outline">
+                        <input matInput formControlName="vendorName" placeholder="Vendor Name">
+                      </mat-form-field>
+                    </td>
+                    <td>
+                      <mat-form-field appearance="outline">
+                        <mat-select formControlName="loanPurpose">
+                          <mat-option value="" disabled>Select Purpose of Loan</mat-option>
+                          <mat-option value="purchase">Purchase</mat-option>
+                          <mat-option value="construction">Construction</mat-option>
+                          <mat-option value="renovation">Renovation</mat-option>
+                          <mat-option value="expansion">Expansion</mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </td>
+                    <td>
+                      <mat-form-field appearance="outline">
+                        <input matInput type="number" formControlName="projectCost" placeholder="Cost">
+                      </mat-form-field>
+                    </td>
+                    <td>
+                      <mat-form-field appearance="outline">
+                        <input matInput type="number" formControlName="promoterContribution" placeholder="0">
+                      </mat-form-field>
+                    </td>
+                    <td class="action-cell">
+                      <button type="button" mat-icon-button color="warn" (click)="removeTermLoanRow(i)" *ngIf="termLoanDetails.length > 1">
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <button type="button" mat-stroked-button color="primary" class="add-row-btn" (click)="addTermLoanRow()">
+                + Add Row
+              </button>
+            </div>
+          </div>
+        </mat-expansion-panel>
+
+      </mat-accordion>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button type="button" mat-stroked-button class="back-btn" (click)="onBack()">
+        <mat-icon>arrow_back</mat-icon>
+        <span>Back</span>
+      </button>
+      <button type="submit" mat-raised-button class="proceed-btn" [disabled]="basicInfoForm.invalid">
+        <span>Save & Proceed</span>
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+
+  </form>
+</div>

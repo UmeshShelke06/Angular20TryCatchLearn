@@ -1,0 +1,101 @@
+/* Layout */
+.dialog-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dialog-subtitle {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+/* 🔥 Scrollable table */
+.table-container {
+  flex: 1;
+  overflow-y: auto;
+  border: 1px solid #eee;
+  border-radius: 8px;
+}
+
+/* Sticky header */
+::ng-deep thead tr {
+  position: sticky;
+  top: 0;
+  background: #fafafa;
+  z-index: 2;
+}
+
+/* Row hover */
+table tr.mat-mdc-row:hover {
+  background: #f5f7ff;
+  cursor: pointer;
+}
+
+/* 🔥 Selected row */
+.selected-row {
+  background: #e8eaf6 !important;
+  border-left: 4px solid #3f51b5;
+  font-weight: 500;
+}
+
+/* Footer */
+.dialog-footer {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Button */
+.dialog-footer button {
+  min-width: 160px;
+}
+
+.table-container {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Paginator spacing */
+mat-paginator {
+  margin-top: 10px;
+}
+
+/* Toolbar */
+.table-toolbar {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+/* Search field */
+.search-field {
+  flex: 1;
+}
+
+/* Filter dropdown */
+.filter-field {
+  width: 200px;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .table-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-field {
+    width: 100%;
+  }
+}

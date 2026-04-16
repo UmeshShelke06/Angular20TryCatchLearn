@@ -1,0 +1,31 @@
+<div class="dashboard-container">
+
+  <h2 class="page-title">Provide your data</h2>
+
+  <div class="card-grid">
+
+    <div 
+      class="card"
+      *ngFor="let section of sections"
+    >
+
+      <div class="card-icon">
+        {{ section.icon }}
+      </div>
+
+      <h3 class="card-title">
+        {{ section.title }}
+      </h3>
+
+      <button 
+        class="complete-btn"
+        (click)="openSection(section)"
+      >
+        Complete Details →
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

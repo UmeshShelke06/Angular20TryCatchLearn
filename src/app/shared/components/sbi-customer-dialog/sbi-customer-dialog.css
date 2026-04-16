@@ -1,0 +1,57 @@
+.sbi-container {
+  width: 420px;
+  max-width: 90vw;
+  padding: 20px;
+}
+
+h3 {
+  margin-bottom: 5px;
+}
+
+p {
+  font-size: 14px;
+  color: #555;
+}
+
+/* Buttons */
+.btn-group {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.option-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: #e0e0e0;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.option-btn.active {
+  background: #3f3f8f;
+  color: #fff;
+}
+
+/* OTP */
+.otp-section {
+  margin-top: 10px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Proceed */
+.proceed-btn {
+  width: 100%;
+  margin-top: 15px;
+  height: 45px;
+  background: #3f3f8f;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+}

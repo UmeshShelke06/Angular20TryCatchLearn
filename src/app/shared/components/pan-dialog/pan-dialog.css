@@ -1,0 +1,41 @@
+.pan-container {
+  padding: 20px;
+  width: 320px;
+}
+
+.pan-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 15px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.proceed-btn {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.error{
+  color: #ef4444;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+/* Validation UI */
+input.ng-invalid.ng-dirty {
+  border-color: #ef4444 !important;
+}
+
+input.ng-valid.ng-dirty {
+  border-color: #22c55e !important;
+}

@@ -1,0 +1,138 @@
+<div class="page-container">
+  <div class="content-wrapper">
+    <!-- Breadcrumb Navigation -->
+  <div class="breadcrumb">
+    <a (click)="navigateHome()">Home</a> &gt;
+    <a (click)="navigateLoan()">Loan</a> &gt;
+    <span>GST Verification</span>
+  </div>
+    <h2 class="title">Upload Documents</h2>
+
+    <form [formGroup]="form" class="form-container">
+
+      <mat-accordion multi="true" class="accordion">
+
+        <!-- 1️⃣ QUOTATION -->
+        <mat-expansion-panel class="panel">
+          <mat-expansion-panel-header>
+            <mat-panel-title>1. Upload Quotation Document</mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div class="section">
+            <app-file-upload label="Upload Quotation" [required]="true"
+              (fileChange)="setFile('quotation', $event)">
+            </app-file-upload>
+
+
+          </div>
+
+        </mat-expansion-panel>
+
+        <!-- 2️⃣ ENTITY -->
+        <mat-expansion-panel class="panel">
+
+          <mat-expansion-panel-header>
+            <mat-panel-title>2. Entity Document & Photo</mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div formGroupName="entity" class="grid-2">
+
+            <app-file-upload label="Entity Document" [required]="true"
+              (fileChange)="setFile('entity.entityDoc', $event)">
+            </app-file-upload>
+
+            <app-file-upload label="Entity Photo" [required]="true"
+              (fileChange)="setFile('entity.entityPhoto', $event)">
+            </app-file-upload>
+
+          </div>
+
+        </mat-expansion-panel>
+
+        <!-- 3️⃣ KYC -->
+        <mat-expansion-panel class="panel">
+
+          <mat-expansion-panel-header>
+            <mat-panel-title>3. KYC Documents</mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div formArrayName="kycList" class="kyc-container">
+
+            <div *ngFor="let kyc of kycList.controls; let i = index" [formGroupName]="i" class="kyc-card">
+
+              <div class="kyc-header">
+                <h4>Partner {{ i + 1 }}</h4>
+
+                <button type="button" class="remove-btn" *ngIf="kycList.length > 1" (click)="removeKyc(i)">
+                  ✕
+                </button>
+              </div>
+
+              <div class="grid-3">
+
+                <mat-form-field appearance="outline">
+                  <input matInput placeholder="KYC Type" formControlName="kycType">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <input matInput placeholder="KYC Number" formControlName="kycNumber">
+                </mat-form-field>
+
+                <div></div>
+
+                <app-file-upload
+                  label="KYC File"
+                  [required]="true"
+                  (fileChange)="setKycFile(i, 'kycFile', $event)">
+                </app-file-upload>
+
+                <app-file-upload
+                  label="Social Certificate"
+                  (fileChange)="setKycFile(i, 'socialFile', $event)">
+                </app-file-upload>
+
+                <app-file-upload
+                  label="Photo"
+                  [required]="true"
+                  (fileChange)="setKycFile(i, 'photo', $event)">
+                </app-file-upload>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="add-btn">
+            <button type="button" (click)="addKyc()">+ Add Partner</button>
+          </div>
+
+        </mat-expansion-panel>
+
+        <!-- 4️⃣ UDYAM -->
+        <mat-expansion-panel class="panel">
+          <mat-expansion-panel-header>
+            <mat-panel-title>4. Upload Udyam Document</mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div class="section">
+            <app-file-upload
+              label="Upload Udyam"
+              [required]="true"
+              (fileChange)="setFile('udyam', $event)">
+            </app-file-upload>
+          </div>
+        </mat-expansion-panel>
+
+      </mat-accordion>
+
+        <!-- FOOTER -->
+      <div class="footer">
+        <button type="button" class="cancel">Cancel</button>
+        <button type="submit" class="primary" (click)="submit()">Proceed →</button>
+      </div>
+
+    </form>
+  </div>
+
+</div>

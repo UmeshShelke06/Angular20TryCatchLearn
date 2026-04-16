@@ -1,0 +1,44 @@
+<div class="sbi-container">
+
+  <h3>SBI Account Details</h3>
+  <p>Are you an existing customer of SBI?</p>
+
+  <!-- Buttons -->
+  <div class="btn-group">
+
+    <button
+      class="option-btn"
+      [class.active]="isExistingCustomer === false"
+      (click)="selectOption(false)">
+      No →
+    </button>
+
+    <button
+      class="option-btn"
+      [class.active]="isExistingCustomer === true"
+      (click)="selectOption(true)">
+      Yes → 
+    </button>
+
+  </div>
+
+  <!-- OTP Field -->
+  <!-- <div *ngIf="isExistingCustomer === true" class="otp-section">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Enter OTP</mat-label>
+      <input matInput [(ngModel)]="otp" maxlength="6">
+    </mat-form-field>
+
+  </div> -->
+
+  <!-- Proceed -->
+  <!-- <button
+    class="proceed-btn"
+    [disabled]="isExistingCustomer === null || (isExistingCustomer && otp.length == 6)"
+    (click)="proceed()">
+
+    Proceed →
+  </button> -->
+
+</div>

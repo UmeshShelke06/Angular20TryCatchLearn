@@ -1,0 +1,153 @@
+<div class="bank-details-container all-container">
+
+    <!-- Breadcrumb Navigation -->
+  <div class="breadcrumb">
+    <a (click)="navigateHome()">Home</a> &gt;
+    <a (click)="navigateLoan()">Loan</a> &gt;
+    <span>Bank Details</span>
+  </div>
+
+  <div class="header-section">
+    <h1 class="page-title">Please complete your Bank details</h1>
+  </div>
+
+  <div class="info-banner">
+    <mat-icon>info</mat-icon>
+    <span>You Can Add Up To 5 Bank Accounts</span>
+  </div>
+
+  <mat-card class="main-card">
+    <mat-card-content>
+      <div class="card-header">
+        <h3 class="section-title">Upload Bank Statement</h3>
+        <a href="javascript:void(0)" class="link-text">Can't Find Your Banking Partner?</a>
+      </div>
+
+      <div class="account-selector">
+        <div class="account-grid">
+          <!-- Active Account (Only in Result View) -->
+          <div class="bank-card active" *ngIf="showResults">
+            <div class="card-top">
+              <span class="bank-name">IDBI, India</span>
+              <mat-icon class="close-icon">close</mat-icon>
+            </div>
+            <div class="card-body">
+              <span class="acc-num">1XXXXXXXXX94</span>
+              <mat-icon class="check-icon">check_circle</mat-icon>
+            </div>
+          </div>
+
+          <!-- Add Account Button -->
+          <div class="add-account-btn" (click)="onAddAccount()">
+            <mat-icon>add</mat-icon>
+            <span>Add a Bank Account</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Initial Form Section -->
+      <div class="form-section" *ngIf="!showResults">
+        <div class="row">
+          <mat-form-field appearance="outline" class="bank-select">
+            <mat-label>Select Bank</mat-label>
+            <mat-select>
+              <mat-option value="sbi">State Bank of India</mat-option>
+              <mat-option value="hdfc">HDFC Bank</mat-option>
+              <mat-option value="icici">ICICI Bank</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <div class="account-since">
+            <label>Account Since</label>
+            <div class="since-inputs">
+             <app-dropdown-search
+                [options]="yearsOptions"
+                placeholder="Year"
+              ></app-dropdown-search>
+
+
+              <app-dropdown-search
+                [options]="monthsOptions"
+                placeholder="Month"
+              ></app-dropdown-search>
+      
+            </div>
+          </div>
+        </div>
+
+      <app-file-upload>
+        <div class="upload-instructions">
+          <mat-icon>cloud_upload</mat-icon>
+          <span>Upload Bank Statement (PDF only)</span> 
+        </div>
+      </app-file-upload>
+
+        <div class="action-section">
+          <button mat-flat-button color="primary" class="submit-btn" (click)="onSubmit()">
+            Submit
+          </button>
+        </div>
+      </div>
+
+      <!-- Result Section -->
+      <div class="results-section" *ngIf="showResults">
+        <h4 class="results-title">Bank Details found for A/C no. {{ selectedAccount }}</h4>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="icon-circle"><mat-icon>update</mat-icon></div>
+            <div class="metric-content">
+              <span class="label">Updated on</span>
+              <span class="value">Apr 19, 2024</span>
+            </div>
+          </div>
+          <div class="metric-box">
+            <div class="icon-circle"><mat-icon>person</mat-icon></div>
+            <div class="metric-content">
+              <span class="label">Account Holder Name</span>
+              <span class="value">SATBHAIYA</span>
+              <span class="sub-value">MOBILES</span>
+            </div>
+          </div>
+          <div class="metric-box">
+            <div class="icon-circle"><mat-icon>swap_horiz</mat-icon></div>
+            <!-- <div class="metric-content">
+              <span class="label">Volume of transactions recorded</span>
+              <span class="value">52,28,877</span>
+            </div> -->
+          </div>
+          <div class="metric-box">
+            <div class="icon-circle"><mat-icon>business</mat-icon></div>
+            <div class="metric-content">
+              <span class="label">Account Duration</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="warning-banners">
+          <div class="warning-item">
+            <mat-icon>warning</mat-icon>
+            <span>Please ensure that you upload all the bank statements corresponding to all your current / savings bank accounts in PDF format only. Scanned copies are not accepted.</span>
+          </div>
+          <div class="warning-item">
+            <mat-icon>warning</mat-icon>
+            <span>Please Make Sure That You Have Uploaded The Bank Statement At Least For The Months From March'23 To March'24</span>
+          </div>
+        </div>
+
+        <div class="confirmation-section">
+          <mat-checkbox [(ngModel)]="isConfirmed" color="primary">
+            We confirm that we have uploaded all the bank account statements, maintained by the applicant
+          </mat-checkbox>
+        </div>
+
+        <div class="action-footer">
+          <button mat-stroked-button class="cancel-btn" (click)="onCancel()">Cancel</button>
+          <button mat-flat-button color="primary" class="proceed-btn" (click)="onProceed()" [disabled]="!isConfirmed">
+            Proceed <mat-icon>arrow_forward</mat-icon>
+          </button>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

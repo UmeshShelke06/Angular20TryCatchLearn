@@ -1,0 +1,57 @@
+<div class="associate-container">
+
+  <!-- Header Section -->
+  <div class="question-card">
+
+    <div class="question-row">
+      <span>Do You Have Any Associate Concern / Corporate Guarantee ?</span>
+
+      <mat-radio-group>
+        <mat-radio-button value="yes">Yes</mat-radio-button>
+        <mat-radio-button value="no">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+    <div class="info-row">
+      <div>
+        <mat-icon>info</mat-icon>
+        <span>Know more about associate concern.</span>
+      </div>
+      <button mat-stroked-button>Read More</button>
+    </div>
+
+    <div class="info-row">
+      <div>
+        <mat-icon>info</mat-icon>
+        <span>Know more about corporate guarantee.</span>
+      </div>
+      <button mat-stroked-button>Read More</button>
+    </div>
+
+  </div>
+
+  <!-- 🔥 ADD CARD -->
+  <div class="add-card" (click)="addAssociate()">
+
+    <div class="add-content">
+      <div class="icon-circle">
+        <mat-icon>person</mat-icon>
+      </div>
+
+      <div class="add-text">
+        + Add Associate Concern /<br>
+        Corporate Guarantor
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="action-footer">
+    <button mat-stroked-button>Cancel</button>
+    <button mat-raised-button color="primary">
+      Proceed →
+    </button>
+  </div>
+
+</div>

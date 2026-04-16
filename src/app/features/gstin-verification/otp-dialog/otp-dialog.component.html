@@ -1,0 +1,47 @@
+<div class="otp-dialog-container">
+  <div class="dialog-header">
+    <h2 mat-dialog-title></h2>
+    <button mat-icon-button (click)="dialogRef.close()" class="close-btn">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content>
+    <div class="otp-instruction">
+      <div class="icon-box">
+        <mat-icon>mail_outline</mat-icon>
+      </div>
+      <div class="text-content">
+        <h4>Enter OTP to verify your GST</h4>
+        <p>We've sent a 6-digit OTP to the email associated with your account.</p>
+      </div>
+    </div>
+
+    <form [formGroup]="otpVerifyForm" class="otp-input-grid">
+      <input #otp1 type="text" formControlName="otp1" (input)="onOtpInput($event, otp2)" maxlength="1" class="otp-box" autofocus>
+      <input #otp2 type="text" formControlName="otp2" (input)="onOtpInput($event, otp3, otp1)" maxlength="1" class="otp-box">
+      <input #otp3 type="text" formControlName="otp3" (input)="onOtpInput($event, otp4, otp2)" maxlength="1" class="otp-box">
+      <input #otp4 type="text" formControlName="otp4" (input)="onOtpInput($event, otp5, otp3)" maxlength="1" class="otp-box">
+      <input #otp5 type="text" formControlName="otp5" (input)="onOtpInput($event, otp6, otp4)" maxlength="1" class="otp-box">
+      <input #otp6 type="text" formControlName="otp6" (input)="onOtpInput($event, undefined, otp5)" maxlength="1" class="otp-box">
+    </form>
+
+    <div class="otp-footer">
+      <span>Didn't receive OTP yet?</span>
+      <div class="timer-section" *ngIf="!canResend">
+        <span>Resend in {{ timerDisplay }}</span>
+      </div>
+      <button mat-button color="primary" class="resend-btn" (click)="resendOtp()" [disabled]="!canResend">Resend OTP</button>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="dialogRef.close()">Cancel</button>
+    <button mat-raised-button color="primary" 
+            class="verify-btn" 
+            [disabled]="otpVerifyForm.invalid" 
+            (click)="onVerify()">
+      Verify & Proceed
+    </button>
+  </mat-dialog-actions>
+</div>

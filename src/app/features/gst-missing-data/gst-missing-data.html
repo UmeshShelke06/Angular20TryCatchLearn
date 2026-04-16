@@ -1,0 +1,34 @@
+<div class="gst-missing-container">
+  <div class="header-section">
+    <h2 class="title">GST missing data</h2>
+    <p class="subtitle">Kindly provide the following details</p>
+  </div>
+
+  <form [formGroup]="gstForm" class="gst-form">
+    <div formArrayName="missingMonths" class="months-list">
+      <div *ngFor="let month of missingMonths.controls; let i = index" [formGroupName]="i" class="month-row">
+        <div class="month-info">
+          <span class="index">{{ i + 1 }}.</span>
+          <span class="month-name">{{ month.get('monthName')?.value }}</span>
+        </div>
+        <div class="amount-input">
+          <mat-form-field appearance="outline" class="amount-field">
+            <input matInput type="number" formControlName="amount" placeholder="0">
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+
+    <div class="total-section">
+      <div class="total-label">Total Sales</div>
+      <div class="total-amount">{{ totalSales | number:'1.0-0' }}</div>
+    </div>
+
+    <div class="action-section">
+      <button mat-flat-button color="primary" class="proceed-btn" (click)="onProceed()" [disabled]="gstForm.invalid">
+        Proceed
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+  </form>
+</div>

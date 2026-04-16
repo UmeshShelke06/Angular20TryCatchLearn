@@ -1,0 +1,106 @@
+.oneform-container{
+    padding: 20px;
+  width: 100%;
+}
+
+.page-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px;
+}
+
+/* Title */
+.page-title {
+  text-align: center;
+  font-weight: 700;
+  color: #1a237e;
+  margin-bottom: 15px;
+}
+
+/* Section Card */
+.section-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px 15px 0px 15px;
+  margin-bottom: 25px;
+  border: 1px solid #eee;
+}
+
+/* Section Title */
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+/* Grid */
+.grid-oneForm {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(5, minmax(260px, 1fr));
+  width: 100%;
+  margin: auto;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+/* Radio */
+.radio-row {
+  display: flex;
+  gap: 30px;
+}
+
+/* Table */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* Info text */
+.info-text {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.small {
+  margin-top: 10px;
+}
+
+/* Add button */
+.add-link {
+  text-align: right;
+  margin-top: 10px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: 30px;
+}
+
+button[mat-raised-button] {
+  padding: 10px 40px;
+  font-weight: 600;
+  background: #1a237e;
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .grid-oneForm {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .grid-oneForm {
+    grid-template-columns: 1fr;
+  }
+}

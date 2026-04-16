@@ -1,0 +1,21 @@
+<mat-card class="gst-card" 
+          [class.active]="isActive" 
+          [class.add-btn]="isAddButton"
+          (click)="onClick()">
+  <mat-card-content>
+    <ng-container *ngIf="!isAddButton; else addButtonContent">
+      <div class="card-header">
+        <span class="state-label">{{ state }}</span>
+        <div class="status-badge">1/1</div>
+      </div>
+      <div class="gstin-number">{{ gstin }}</div>
+    </ng-container>
+
+    <ng-template #addButtonContent>
+      <div class="add-content">
+        <mat-icon>add</mat-icon>
+        <span>Add Another GSTIN</span>
+      </div>
+    </ng-template>
+  </mat-card-content>
+</mat-card>

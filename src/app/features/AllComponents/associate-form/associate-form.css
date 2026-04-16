@@ -1,0 +1,46 @@
+.main-card {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+.question-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.radio-group {
+  display: flex;
+  gap: 16px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+}
+
+.add-box {
+  border: 2px dashed #b39ddb;
+  padding: 24px;
+  text-align: center;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 20px 0;
+  transition: 0.3s;
+}
+
+.add-box:hover {
+  background: #f3e5f5;
+}
+
+.icon {
+  font-size: 28px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
